@@ -3,7 +3,7 @@ Fields can be passed to worker functions as configuration values via the `AddFie
 If you are passing a struct it should likely be a Pointer.
 Fields although concurrent safe should only be used for configuration at the start of your worker function.
 
-<img src="https://raw.githubusercontent.com/catmullet/go-workers/assets/constworker2.png" alt="worker" width="45"/> **ONLY** use the `Send()` method to get data into your worker. It is not shared memory unlike the fields.
+<img src="https://raw.githubusercontent.com/catmullet/go-workers/assets/constworker2.png" alt="worker" width="35"/> **ONLY** use the `Send()` method to get data into your worker. It is not shared memory unlike the fields.
 ```go
 worker := worker.NewWorker(ctx, workerFunction, 100).AddField("message", "Hello World")
 ```
