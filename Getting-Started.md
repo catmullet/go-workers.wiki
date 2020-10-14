@@ -11,7 +11,7 @@ import (
     worker "github.com/catmullet/go-workers"
 )
 ```
-### Create a new worker
+### Create a new worker <img src="https://raw.githubusercontent.com/catmullet/go-workers/assets/constworker.png" alt="worker" width="35"/>
 The NewWorker factory method returns a new worker.    
 _(Method chaining can be performed on this method like calling .Work() immediately after.)_
 ```go
