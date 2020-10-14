@@ -1,5 +1,3 @@
-![](https://raw.githubusercontent.com/catmullet/go-workers/assets/goworkers_header.png)
-
 ### Pull in the dependency
 ```zsh
 go get github.com/catmullet/go-workers`
