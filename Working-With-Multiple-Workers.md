@@ -1,4 +1,6 @@
-### Passing work form one worker to the next
+### Passing work form one worker to the next 
+<img src="https://raw.githubusercontent.com/catmullet/go-workers/assets/constworker_passwork.png" alt="worker" width="160"/>
+
 By using the InFrom method you can tell `workerTwo` to accept output from `workerOne`
 ```go
 workerOne := worker.NewWorker(ctx, workerOneFunction, 100).Work()
