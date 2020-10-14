@@ -1,5 +1,4 @@
 ![](https://raw.githubusercontent.com/catmullet/go-workers/assets/goworkers_header.png)
-# Getting Started
 
 ### Pull in the dependency
 ```zsh
