@@ -1,1 +1,1 @@
-Welcome to the go-workers wiki!
+# Simple Go Workers
