@@ -1,0 +1,39 @@
+![](https://raw.githubusercontent.com/catmullet/go-workers/assets/goworkers_header.png)
+# Getting Started
+
+### Pull in the dependency
+```zsh
+go get github.com/catmullet/go-workers`
+```
+
+### Add the import to your project
+giving an alias helps since go-workers doesn't exactly follow conventions.    
+_(If your using a JetBrains IDE it should automatically give it an alias)_
+```go
+import (
+    worker "github.com/catmullet/go-workers"
+)
+```
+### Create a new worker
+The NewWorker factory method returns a new worker.    
+_(Method chaining can be performed on this method like calling .Work() immediately after.)_
+```go
+worker := worker.NewWorker(ctx, workerFunction, numberOfWorkers)
+```
+### Send work to worker
+Send accepts an interface.  So send it anything you want.
+```go
+worker.Send("Hello World")
+```
+### Close the worker when done
+This closes the in channel on the worker and signals to the go functions to stop.
+```go
+worker.Close()
+```
+### Wait for the worker to finish and handle errors
+Any error that bubbles up from your worker functions will return here.
+```go
+if err := worker.Wait(); err != nil {
+    //Handle error
+}
+```
