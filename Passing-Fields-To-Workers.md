@@ -1,4 +1,3 @@
-## Passing Fields To Workers
 ### Adding Values
 Fields can be passed via the worker's object.
 
