@@ -1,3 +1,4 @@
+# Getting Started
 ### Pull in the dependency
 ```zsh
 go get github.com/catmullet/go-workers
@@ -15,7 +16,17 @@ import (
 The NewWorker factory method returns a new worker.    
 _(Method chaining can be performed on this method like calling .Work() immediately after.)_
 ```go
-worker := worker.NewWorker(ctx, workerFunction, numberOfWorkers)
+type MyWorker struct {}
+
+func NewMyWorker() *MyWorker {
+	return &MyWorker{}
+}
+
+func (my *MyWorker) Work(w *goworker.Worker) error {
+	// work here
+}
+
+worker := worker.NewWorker(ctx, NewMyWorker(), numberOfWorkers)
 ```
 ### Send work to worker
 Send accepts an interface.  So send it anything you want.
