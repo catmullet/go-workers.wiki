@@ -8,7 +8,7 @@ and handle it otherwise the errgroup will wait for your worker functions to be f
  // Setting a deadline of 4 hours from now
  deadlineWorker.SetDeadline(time.Now().Add(4 * time.Hour))
 
-func workerFunction(w *worker.Worker) error {
+func (my *MyWorker) Work(w *worker.Worker) error {
 	for {
 		select {
 		case in := <-w.In():
