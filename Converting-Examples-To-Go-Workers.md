@@ -71,20 +71,11 @@ import (
 )
 
 func main() {
-	start = time.Now()
-        const numJobsForGoWorkers = 5
-
-	workerFunction := func(w *goworker.Worker) error {
-		for in := range w.In() {
-			fmt.Println("worker", " started job", in)
-			time.Sleep(time.Second)
-			fmt.Println("worker", " finished job", in)
-		}
-		return nil
-	}
+	start := time.Now()
+	const numJobsForGoWorkers = 5
 
 	ctx := context.Background()
-	worker := goworker.NewWorker(ctx, workerFunction, 3).Work()
+	worker := goworker.NewWorker(ctx, NewExampleWorker(), 3).Work()
 
 	for j := 1; j <= numJobsForGoWorkers; j++ {
 		worker.Send(j)
@@ -95,6 +86,21 @@ func main() {
 
 	goWorkersTimeToRun := time.Since(start).Milliseconds()
 	fmt.Println("Go Workers time to run", goWorkersTimeToRun, "ms")
+}
+
+type ExampleWorker struct {}
+
+func NewExampleWorker() *ExampleWorker {
+	return &ExampleWorker{}
+}
+
+func (ew *ExampleWorker) Work(w *goworker.Worker) error {
+	for in := range w.In() {
+		fmt.Println("worker", " started job", in)
+		time.Sleep(time.Second)
+		fmt.Println("worker", " finished job", in)
+	}
+	return nil
 }
 ```
 Output:
