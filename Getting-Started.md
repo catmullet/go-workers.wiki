@@ -1,4 +1,3 @@
-# Getting Started
 ### Pull in the dependency
 ```zsh
 go get github.com/catmullet/go-workers
