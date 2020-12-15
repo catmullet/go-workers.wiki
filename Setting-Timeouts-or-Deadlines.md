@@ -8,17 +8,8 @@ and handle it otherwise the errgroup will wait for your worker functions to be f
  // Setting a deadline of 4 hours from now
  deadlineWorker.SetDeadline(time.Now().Add(4 * time.Hour))
 
-func (my *MyWorker) Work(w *worker.Worker) error {
-	for {
-		select {
-		case in := <-w.In():
-			fmt.Println(in)
-			time.Sleep(1 * time.Second)
-		case <-w.IsDone():
-			// due to the nature of errgroups in order to stop the worker from
-			// waiting an error needs to be returned
-			return fmt.Errorf("timeout reached")
-		}
-	}
+func (my *MyWorker) Work(w *worker.Worker, in interface{}) error {
+fmt.Println(in)
+time.Sleep(1 * time.Second)
 }
 ```
