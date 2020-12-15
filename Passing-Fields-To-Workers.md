@@ -11,7 +11,7 @@ func NewMyWorker(message string) *MyWorker {
 	return &MyWorker{message}
 }
 
-func (my *MyWorker) Work(w *goworker.Worker) error {
+func (my *MyWorker) Work(w *goworker.Worker, in interface{}) error {
 	fmt.Println(my.message)
 }
 
