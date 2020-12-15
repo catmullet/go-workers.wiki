@@ -9,7 +9,7 @@ and handle it otherwise the errgroup will wait for your worker functions to be f
  deadlineWorker.SetDeadline(time.Now().Add(4 * time.Hour))
 
 func (my *MyWorker) Work(w *worker.Worker, in interface{}) error {
-fmt.Println(in)
-time.Sleep(1 * time.Second)
+    fmt.Println(in)
+    time.Sleep(1 * time.Second)
 }
 ```
