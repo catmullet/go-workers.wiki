@@ -81,25 +81,24 @@ func main() {
 		worker.Send(j)
 	}
 
-	worker.Close()
-	worker.Wait()
+	if err := worker.Close(); err != nil {
+		fmt.Println(err)
+	}
 
 	goWorkersTimeToRun := time.Since(start).Milliseconds()
 	fmt.Println("Go Workers time to run", goWorkersTimeToRun, "ms")
 }
 
-type ExampleWorker struct {}
+type ExampleWorker struct{}
 
 func NewExampleWorker() *ExampleWorker {
 	return &ExampleWorker{}
 }
 
-func (ew *ExampleWorker) Work(w *goworker.Worker) error {
-	for in := range w.In() {
-		fmt.Println("worker", " started job", in)
-		time.Sleep(time.Second)
-		fmt.Println("worker", " finished job", in)
-	}
+func (ew *ExampleWorker) Work(w *goworker.Worker, in interface{}) error {
+	fmt.Println("worker", " started job", in)
+	time.Sleep(time.Second)
+	fmt.Println("worker", " finished job", in)
 	return nil
 }
 ```
